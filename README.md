@@ -29,6 +29,60 @@ npm install @ekza/stellar-sdk
 npm install @solana/web3.js
 ```
 
+## The Bridge — a character created on Stellar shows up in your app in 3 lines
+
+This is the strategic core of the SDK. An artist creates a character or item in
+a **Stellar universe**; it is either *published on-chain* (a Stellar release →
+the Ekza **Arena registry**) or *exported* to a curated **universe manifest**.
+The bridge folds **both** origins into one normalized, render-ready shape —
+`BridgedCharacter` / `BridgedItem` — so your app renders a Stellar-born asset
+exactly like Ekza Arena does, without ever branching on where it came from.
+
+```
+Stellar universe ─┬─ publish / release ─▶ Arena on-chain registry ─┐
+                  │                        (ArenaAssetData PDAs)    ├─▶ BridgedAsset ─▶ your app
+                  └─ curated export ─────▶ universe manifest (JSON) ┘
+```
+
+**Manifest path (zero dependencies):**
+
+```ts
+import { loadUniverseFromManifest, splitBridged } from "@ekza/stellar-sdk/bridge";
+
+const assets = await loadUniverseFromManifest("https://arena.ekza.space/starter-pack/manifest.json");
+const { characters, items } = splitBridged(assets);
+// characters[0] = { kind: "avatar", name, faction, skin: { image, source, ref }, provenance: { universe, source: "manifest" } }
+```
+
+**On-chain path (published Stellar releases, offline-safe):**
+
+```ts
+import { loadBridgedAssetsOnchain } from "@ekza/stellar-sdk/bridge";
+
+// Accepts an rpc url, an ArenaRegistryConfig, or a web3.js Connection ({ rpcEndpoint }).
+const published = await loadBridgedAssetsOnchain("https://api.devnet.solana.com");
+// each: { kind, name, skin, provenance: { source: "stellar-onchain", assetPubkey, arenaAssetPubkey } }
+```
+
+**Both sources at once** — "everything playable from this universe, whether it
+was published on-chain or curated in a manifest" (on-chain wins on id clash):
+
+```ts
+import { EkzaBridge } from "@ekza/stellar-sdk/bridge";
+
+const bridge = new EkzaBridge({
+  manifestUrl: "https://arena.ekza.space/starter-pack/manifest.json",
+  chain: "https://api.devnet.solana.com", // optional; omit to stay manifest-only
+});
+
+const characters = await bridge.characters(); // BridgedCharacter[]
+const items = await bridge.items();           // BridgedItem[]
+```
+
+Every bridged asset carries the same fields regardless of source:
+`{ id, name, kind, faction?, slot?, rarity?, statsDelta?, skin: { image, source, ref }, provenance }`.
+Run it: `node examples/bridge-demo.mjs`.
+
 ## Quickstart
 
 ### 1. Load a universe manifest and render its skins
@@ -91,6 +145,7 @@ const equipped = await fetchEquippedSetForOwner(connection, owner);
 | **assets** | `@ekza/stellar-sdk` | `resolveSkin`, `ipfsUrl`, `normalizeCid`, `DEFAULT_IPFS_GATEWAY`. Turn a skin ref (Builtin / IPFS / Stellar asset) into a renderable image. |
 | **metadata** | `@ekza/stellar-sdk` | `buildItemMetadata`. Metaplex-style item metadata. |
 | **chain** | `@ekza/stellar-sdk` | Borsh decoders (`decodeArenaItem`, `decodeEquipmentRecord`, `equippedSetFromRecord`, …) + offline-safe registry client. Raw JSON-RPC, no web3.js. |
+| **bridge** | `@ekza/stellar-sdk/bridge` | `loadUniverseFromManifest`, `loadBridgedAssetsOnchain`, `EkzaBridge`, `bridgeManifest`, `bridgeArenaAsset`, `splitBridged`. Fold Stellar-born characters/items (on-chain **or** manifest) into one render-ready `BridgedAsset`. Zero-dep. |
 | **web3** | `@ekza/stellar-sdk/web3` | PDA derivations (`arenaItemPda`, `playerAvatarPda`, `equipmentRecordPda`, …) and `fetchEquippedSet(ForOwner)`. Peer-deps `@solana/web3.js`. |
 
 Run the example: `node examples/roll-demo.mjs`.
