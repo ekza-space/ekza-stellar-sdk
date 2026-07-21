@@ -1,0 +1,375 @@
+{
+  "version": 1,
+  "universe": "wotori-studio-starter-pack",
+  "source": "solana-stellar",
+  "mock": true,
+  "generatedAt": "2026-07-20T18:10:18.192Z",
+  "avatars": [
+    {
+      "id": "rusty_sprout",
+      "name": "Rusty Sprout",
+      "faction": "Moss",
+      "portrait": "/starter-pack/rusty_sprout.png"
+    },
+    {
+      "id": "lichen_oracle",
+      "name": "Lichen Oracle",
+      "faction": "Moss",
+      "portrait": "/starter-pack/lichen_oracle.png"
+    },
+    {
+      "id": "ipfs_warden",
+      "name": "Warden of the Grove",
+      "faction": "Moss",
+      "portrait": "/starter-pack/ipfs_warden.png"
+    },
+    {
+      "id": "toka_tempest",
+      "name": "Toka Tempest",
+      "faction": "Spark",
+      "portrait": "/starter-pack/toka_tempest.png"
+    },
+    {
+      "id": "ember_witch",
+      "name": "Ember Witch",
+      "faction": "Spark",
+      "portrait": "/starter-pack/ember_witch.png"
+    },
+    {
+      "id": "volt_juggler",
+      "name": "Volt Juggler",
+      "faction": "Spark",
+      "portrait": "/starter-pack/volt_juggler.png"
+    },
+    {
+      "id": "wang_ronin",
+      "name": "Wang the Ronin",
+      "faction": "Void",
+      "portrait": "/starter-pack/wang_ronin.png"
+    },
+    {
+      "id": "null_dancer",
+      "name": "Null Dancer",
+      "faction": "Void",
+      "portrait": "/starter-pack/null_dancer.png"
+    },
+    {
+      "id": "paco_trickster",
+      "name": "Paco the Trickster",
+      "faction": "Void",
+      "portrait": "/starter-pack/paco_trickster.png"
+    },
+    {
+      "id": "iron_page",
+      "name": "Iron Page",
+      "faction": "Stone",
+      "portrait": "/starter-pack/iron_page.png"
+    },
+    {
+      "id": "cube_bulwark",
+      "name": "Cube Bulwark",
+      "faction": "Stone",
+      "portrait": "/starter-pack/cube_bulwark.png"
+    },
+    {
+      "id": "basalt_golem",
+      "name": "Basalt Golem",
+      "faction": "Stone",
+      "portrait": "/starter-pack/basalt_golem.png"
+    }
+  ],
+  "modifiers": [
+    {
+      "id": "burning_wizard_hat",
+      "name": "Burning Wizard Hat",
+      "slot": "Head",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/burning_wizard_hat.png",
+      "statsDelta": {
+        "hp": -2,
+        "attack": 5,
+        "armor": 0,
+        "speed": 0
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "cinder_crown",
+      "name": "Cinder Crown",
+      "slot": "Head",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/cinder_crown.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 3,
+        "armor": 0,
+        "speed": 1
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "bright_cap",
+      "name": "Bright Cap",
+      "slot": "Head",
+      "rarity": "Rare",
+      "icon": "/starter-pack/bright_cap.png",
+      "statsDelta": {
+        "hp": -1,
+        "attack": 3,
+        "armor": 0,
+        "speed": 0
+      }
+    },
+    {
+      "id": "copper_cap",
+      "name": "Copper Cap",
+      "slot": "Head",
+      "rarity": "Common",
+      "icon": "/starter-pack/copper_cap.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 1,
+        "armor": 0,
+        "speed": 0
+      }
+    },
+    {
+      "id": "moss_woven_body",
+      "name": "Moss Woven Body",
+      "slot": "Body",
+      "rarity": "Rare",
+      "icon": "/starter-pack/moss_woven_body.png",
+      "statsDelta": {
+        "hp": 4,
+        "attack": 0,
+        "armor": 1,
+        "speed": -1
+      }
+    },
+    {
+      "id": "ashen_battle_robe",
+      "name": "Ashen Battle Robe",
+      "slot": "Body",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/ashen_battle_robe.png",
+      "statsDelta": {
+        "hp": 2,
+        "attack": 2,
+        "armor": 0,
+        "speed": 1
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "stone_plate_body",
+      "name": "Stone Plate Body",
+      "slot": "Body",
+      "rarity": "Common",
+      "icon": "/starter-pack/stone_plate_body.png",
+      "statsDelta": {
+        "hp": 2,
+        "attack": 0,
+        "armor": 1,
+        "speed": -1
+      }
+    },
+    {
+      "id": "spark_gloves",
+      "name": "Spark Gloves",
+      "slot": "Gloves",
+      "rarity": "Rare",
+      "icon": "/starter-pack/spark_gloves.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 2,
+        "armor": 0,
+        "speed": 1
+      }
+    },
+    {
+      "id": "stone_grips",
+      "name": "Stone Grips",
+      "slot": "Gloves",
+      "rarity": "Common",
+      "icon": "/starter-pack/stone_grips.png",
+      "statsDelta": {
+        "hp": 1,
+        "attack": 0,
+        "armor": 2,
+        "speed": -1
+      }
+    },
+    {
+      "id": "needlewrap_gloves",
+      "name": "Needlewrap Gloves",
+      "slot": "Gloves",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/needlewrap_gloves.png",
+      "statsDelta": {
+        "hp": -1,
+        "attack": 4,
+        "armor": 0,
+        "speed": 1
+      }
+    },
+    {
+      "id": "voidstep_boots",
+      "name": "Voidstep Boots",
+      "slot": "Boots",
+      "rarity": "Rare",
+      "icon": "/starter-pack/voidstep_boots.png",
+      "statsDelta": {
+        "hp": -1,
+        "attack": 0,
+        "armor": 0,
+        "speed": 2
+      }
+    },
+    {
+      "id": "mudrunner_boots",
+      "name": "Mudrunner Boots",
+      "slot": "Boots",
+      "rarity": "Common",
+      "icon": "/starter-pack/mudrunner_boots.png",
+      "statsDelta": {
+        "hp": 2,
+        "attack": 0,
+        "armor": 0,
+        "speed": 1
+      }
+    },
+    {
+      "id": "ironroot_boots",
+      "name": "Ironroot Boots",
+      "slot": "Boots",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/ironroot_boots.png",
+      "statsDelta": {
+        "hp": 3,
+        "attack": 0,
+        "armor": 1,
+        "speed": 1
+      }
+    },
+    {
+      "id": "moss_amulet",
+      "name": "Moss Amulet",
+      "slot": "Amulet",
+      "rarity": "Common",
+      "icon": "/starter-pack/moss_amulet.png",
+      "statsDelta": {
+        "hp": 3,
+        "attack": 0,
+        "armor": 0,
+        "speed": 0
+      }
+    },
+    {
+      "id": "cinder_pendant",
+      "name": "Cinder Pendant",
+      "slot": "Amulet",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/cinder_pendant.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 1,
+        "armor": 0,
+        "speed": 1
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "star_pearl_amulet",
+      "name": "Star Pearl Amulet",
+      "slot": "Amulet",
+      "rarity": "Rare",
+      "icon": "/starter-pack/star_pearl_amulet.png",
+      "statsDelta": {
+        "hp": 1,
+        "attack": 0,
+        "armor": 1,
+        "speed": 1
+      }
+    },
+    {
+      "id": "oath_ring",
+      "name": "Oath Ring",
+      "slot": "Ring",
+      "rarity": "Common",
+      "icon": "/starter-pack/oath_ring.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 1,
+        "armor": 1,
+        "speed": 0
+      }
+    },
+    {
+      "id": "ember_signet",
+      "name": "Ember Signet",
+      "slot": "Ring",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/ember_signet.png",
+      "statsDelta": {
+        "hp": -1,
+        "attack": 3,
+        "armor": 0,
+        "speed": 0
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "moonlit_ring",
+      "name": "Moonlit Ring",
+      "slot": "Ring",
+      "rarity": "Rare",
+      "icon": "/starter-pack/moonlit_ring.png",
+      "statsDelta": {
+        "hp": 1,
+        "attack": 0,
+        "armor": 0,
+        "speed": 2
+      }
+    },
+    {
+      "id": "copper_gladius",
+      "name": "Copper Gladius",
+      "slot": "Weapon",
+      "rarity": "Common",
+      "icon": "/starter-pack/copper_gladius.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 1,
+        "armor": 0,
+        "speed": 0
+      }
+    },
+    {
+      "id": "spark_saber",
+      "name": "Spark Saber",
+      "slot": "Weapon",
+      "rarity": "Rare",
+      "icon": "/starter-pack/spark_saber.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 2,
+        "armor": 0,
+        "speed": 0
+      },
+      "element": "Fire"
+    },
+    {
+      "id": "void_katana",
+      "name": "Void Katana",
+      "slot": "Weapon",
+      "rarity": "Legendary",
+      "icon": "/starter-pack/void_katana.png",
+      "statsDelta": {
+        "hp": 0,
+        "attack": 3,
+        "armor": 0,
+        "speed": 1
+      }
+    }
+  ]
+}
