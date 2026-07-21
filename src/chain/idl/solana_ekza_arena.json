@@ -2531,46 +2531,51 @@
     },
     {
       "code": 6025,
+      "name": "FeeDestinationNotRentExempt",
+      "msg": "A fee destination must already exist or remain rent-exempt after its fee slice is transferred."
+    },
+    {
+      "code": 6026,
       "name": "StellarCommitMismatch",
       "msg": "The Stellar release supplied at reveal does not match the paid commit."
     },
     {
-      "code": 6026,
+      "code": 6027,
       "name": "UnauthorizedRegistryBootstrap",
       "msg": "The registry can only be bootstrapped by a trusted or program upgrade authority."
     },
     {
-      "code": 6027,
+      "code": 6028,
       "name": "InvalidProgramData",
       "msg": "The supplied program/program-data accounts are invalid."
     },
     {
-      "code": 6028,
+      "code": 6029,
       "name": "InvalidConfigurationAuthority",
       "msg": "The new registry authority cannot be the default public key."
     },
     {
-      "code": 6029,
+      "code": 6030,
       "name": "InvalidRegistryMigration",
       "msg": "The registry account does not have the supported legacy v1 layout."
     },
     {
-      "code": 6030,
+      "code": 6031,
       "name": "InvalidAvatarAsset",
       "msg": "The referenced arena asset is not an Avatar card."
     },
     {
-      "code": 6031,
+      "code": 6032,
       "name": "InvalidAvatarName",
       "msg": "Invalid avatar name (empty or too long)."
     },
     {
-      "code": 6032,
+      "code": 6033,
       "name": "InvalidEquipSlot",
       "msg": "The avatar does not support this equip slot."
     },
     {
-      "code": 6033,
+      "code": 6034,
       "name": "ItemSlotMismatch",
       "msg": "The item's base type cannot be equipped into the requested slot."
     }
