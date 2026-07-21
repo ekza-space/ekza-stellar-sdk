@@ -1,6 +1,6 @@
 {
   "name": "@ekza/stellar-sdk",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build web apps on top of Ekza / Stellar universes: provably-fair rolls, universe manifests, skin & IPFS resolution, and on-chain reads.",
   "license": "MIT",
   "type": "module",
@@ -36,6 +36,26 @@
       "types": "./dist/web3.d.ts",
       "import": "./dist/web3.js",
       "require": "./dist/web3.cjs"
+    },
+    "./chain": {
+      "types": "./dist/chain.d.ts",
+      "import": "./dist/chain.js",
+      "require": "./dist/chain.cjs"
+    },
+    "./assets": {
+      "types": "./dist/assets.d.ts",
+      "import": "./dist/assets.js",
+      "require": "./dist/assets.cjs"
+    },
+    "./metadata": {
+      "types": "./dist/metadata.d.ts",
+      "import": "./dist/metadata.js",
+      "require": "./dist/metadata.cjs"
+    },
+    "./universe": {
+      "types": "./dist/universe.d.ts",
+      "import": "./dist/universe.js",
+      "require": "./dist/universe.cjs"
     }
   },
   "main": "./dist/index.cjs",

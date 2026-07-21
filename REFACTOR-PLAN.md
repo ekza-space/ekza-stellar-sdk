@@ -1,10 +1,21 @@
 # Follow-up: wire ekza-arena-web onto @ekza/stellar-sdk
 
+## Status — completed locally on 2026-07-21
+
+All eight rows below now consume SDK-owned primitives. Pure chain, Borsh,
+metadata and IPFS modules are compatibility shims; the write-path keeps only
+the app-specific Anchor provider/SPL surface; `resolveSkin` keeps a thin adapter
+that adds Arena-only `season` and `skillIds`; starter-pack hydration uses the SDK
+universe loader/pools. The SDK IDL was synchronized before the migration.
+
+Keep the shims until downstream app imports can move to package subpaths without
+a breaking cleanup pass.
+
 This SDK was **copied** out of `ekza-arena-web` (not moved) so that active
 parallel work on the app wasn't disrupted. The code now lives in two places.
 This plan re-points the app at the package so there's one source of truth.
 
-Do this pass when `ekza-arena-web` has no other work in flight.
+The migration pass described below is retained as the implementation record.
 
 ## Prereq
 

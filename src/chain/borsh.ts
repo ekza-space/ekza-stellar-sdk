@@ -120,6 +120,24 @@ export class BorshReader {
     return value;
   }
 
+  u16(): number {
+    const value = this.view.getUint16(this.offset, true);
+    this.offset += 2;
+    return value;
+  }
+
+  u32(): number {
+    const value = this.view.getUint32(this.offset, true);
+    this.offset += 4;
+    return value;
+  }
+
+  i32(): number {
+    const value = this.view.getInt32(this.offset, true);
+    this.offset += 4;
+    return value;
+  }
+
   u64(): bigint {
     const value = this.view.getBigUint64(this.offset, true);
     this.offset += 8;

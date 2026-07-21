@@ -9,6 +9,7 @@ import {
   EMPTY_SLOT_PUBKEY,
   bs58Encode,
   bs58Decode,
+  BorshReader,
 } from "../src/chain";
 import {
   STELLAR_ASSET_PUBKEY,
@@ -30,6 +31,22 @@ describe("bs58", () => {
     expect(bs58Encode(bs58Decode(STELLAR_ASSET_PUBKEY))).toBe(
       STELLAR_ASSET_PUBKEY
     );
+  });
+});
+
+describe("BorshReader integer coverage", () => {
+  it("reads leaderboard-sized u16/u32/i32 values", () => {
+    const bytes = new Uint8Array(10);
+    const view = new DataView(bytes.buffer);
+    view.setUint16(0, 65_535, true);
+    view.setUint32(2, 4_000_000_000, true);
+    view.setInt32(6, -123_456, true);
+
+    const reader = new BorshReader(bytes);
+    expect(reader.u16()).toBe(65_535);
+    expect(reader.u32()).toBe(4_000_000_000);
+    expect(reader.i32()).toBe(-123_456);
+    expect(reader.remaining).toBe(0);
   });
 });
 

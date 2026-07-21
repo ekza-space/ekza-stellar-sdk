@@ -8,9 +8,83 @@
   },
   "instructions": [
     {
+      "name": "close_expired_commit",
+      "docs": [
+        "Permissionlessly close an expired commit; PDA rent always returns to",
+        "the original minter, never to the cleanup caller."
+      ],
+      "discriminator": [
+        114,
+        2,
+        100,
+        111,
+        202,
+        229,
+        78,
+        228
+      ],
+      "accounts": [
+        {
+          "name": "mint_commit",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  105,
+                  110,
+                  116,
+                  95,
+                  99,
+                  111,
+                  109,
+                  109,
+                  105,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "minter"
+              },
+              {
+                "kind": "arg",
+                "path": "nonce"
+              }
+            ]
+          }
+        },
+        {
+          "name": "minter",
+          "docs": [
+            "when a third party submits the cleanup transaction."
+          ],
+          "writable": true,
+          "relations": [
+            "mint_commit"
+          ]
+        },
+        {
+          "name": "closer",
+          "docs": [
+            "Any fee payer may clean up an expired commitment."
+          ],
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
       "name": "commit_mint",
       "docs": [
-        "Commit-reveal mint — step 1: lock a future slot + charge the fee (§12.1)."
+        "Commit-reveal mint — step 1: lock a future slot + distribute the fee."
       ],
       "discriminator": [
         181,
@@ -89,10 +163,25 @@
         },
         {
           "name": "treasury",
-          "docs": [
-            "`registry.treasury` (enforced in the handler)."
-          ],
           "writable": true
+        },
+        {
+          "name": "sink",
+          "writable": true
+        },
+        {
+          "name": "stellar_program",
+          "optional": true
+        },
+        {
+          "name": "stellar_release",
+          "writable": true,
+          "optional": true
+        },
+        {
+          "name": "stellar_vault",
+          "writable": true,
+          "optional": true
         },
         {
           "name": "system_program",
@@ -113,7 +202,7 @@
     {
       "name": "configure_registry",
       "docs": [
-        "Set the treasury + commit fee for the commit-reveal mint (spec §12.1)."
+        "Set authority-guarded fee destinations and creator/platform/sink split."
       ],
       "discriminator": [
         5,
@@ -157,6 +246,17 @@
           "name": "payer",
           "writable": true,
           "signer": true
+        },
+        {
+          "name": "arena_program",
+          "docs": [
+            "The first configuration is authorized by the deployed program's actual",
+            "upgrade authority, not by whichever public signer races to this PDA."
+          ],
+          "address": "D3a99Wj3eLLn4jbXU5rLDbaFT6giQiUbmcPkiyQSM8iZ"
+        },
+        {
+          "name": "program_data"
         },
         {
           "name": "system_program",
@@ -741,6 +841,77 @@
         {
           "name": "slot",
           "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "migrate_registry_v1",
+      "docs": [
+        "Upgrade-authority-gated migration of the legacy, smaller registry PDA."
+      ],
+      "discriminator": [
+        225,
+        214,
+        109,
+        251,
+        225,
+        229,
+        17,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "arena_program",
+          "address": "D3a99Wj3eLLn4jbXU5rLDbaFT6giQiUbmcPkiyQSM8iZ"
+        },
+        {
+          "name": "program_data"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "args",
+          "type": {
+            "defined": {
+              "name": "ConfigureRegistryArgs"
+            }
+          }
         }
       ]
     },
@@ -1669,6 +1840,64 @@
       ]
     },
     {
+      "name": "rotate_registry_authority",
+      "docs": [
+        "Transfer registry governance. Signed by the current authority."
+      ],
+      "discriminator": [
+        181,
+        130,
+        134,
+        28,
+        0,
+        215,
+        208,
+        185
+      ],
+      "accounts": [
+        {
+          "name": "registry",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  114,
+                  101,
+                  110,
+                  97,
+                  95,
+                  114,
+                  101,
+                  103,
+                  105,
+                  115,
+                  116,
+                  114,
+                  121
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "configuration_authority",
+          "signer": true,
+          "relations": [
+            "registry"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "new_authority",
+          "type": "pubkey"
+        }
+      ]
+    },
+    {
       "name": "scrap_arena_item",
       "discriminator": [
         238,
@@ -2267,31 +2496,81 @@
     },
     {
       "code": 6018,
+      "name": "RevealWindowExpired",
+      "msg": "The committed reveal window has expired."
+    },
+    {
+      "code": 6019,
+      "name": "CommitNotExpired",
+      "msg": "The mint commitment has not expired yet."
+    },
+    {
+      "code": 6020,
       "name": "RegistryNotConfigured",
       "msg": "The registry has not been configured with a treasury / commit fee."
     },
     {
-      "code": 6019,
+      "code": 6021,
+      "name": "QuickMintRestricted",
+      "msg": "Only the configured registry authority may use the privileged development mint."
+    },
+    {
+      "code": 6022,
       "name": "InvalidTreasury",
       "msg": "The supplied treasury account does not match the configured treasury."
     },
     {
-      "code": 6020,
+      "code": 6023,
+      "name": "InvalidSink",
+      "msg": "The supplied sink account does not match the configured protocol sink."
+    },
+    {
+      "code": 6024,
+      "name": "InvalidFeeSplit",
+      "msg": "Fee split basis points must sum to exactly 10,000."
+    },
+    {
+      "code": 6025,
+      "name": "StellarCommitMismatch",
+      "msg": "The Stellar release supplied at reveal does not match the paid commit."
+    },
+    {
+      "code": 6026,
+      "name": "UnauthorizedRegistryBootstrap",
+      "msg": "The registry can only be bootstrapped by a trusted or program upgrade authority."
+    },
+    {
+      "code": 6027,
+      "name": "InvalidProgramData",
+      "msg": "The supplied program/program-data accounts are invalid."
+    },
+    {
+      "code": 6028,
+      "name": "InvalidConfigurationAuthority",
+      "msg": "The new registry authority cannot be the default public key."
+    },
+    {
+      "code": 6029,
+      "name": "InvalidRegistryMigration",
+      "msg": "The registry account does not have the supported legacy v1 layout."
+    },
+    {
+      "code": 6030,
       "name": "InvalidAvatarAsset",
       "msg": "The referenced arena asset is not an Avatar card."
     },
     {
-      "code": 6021,
+      "code": 6031,
       "name": "InvalidAvatarName",
       "msg": "Invalid avatar name (empty or too long)."
     },
     {
-      "code": 6022,
+      "code": 6032,
       "name": "InvalidEquipSlot",
       "msg": "The avatar does not support this equip slot."
     },
     {
-      "code": 6023,
+      "code": 6033,
       "name": "ItemSlotMismatch",
       "msg": "The item's base type cannot be equipped into the requested slot."
     }
@@ -2597,19 +2876,45 @@
             "type": "u64"
           },
           {
+            "name": "configuration_authority",
+            "docs": [
+              "Bootstrap is restricted to the program upgrade/genesis authority; all",
+              "later configuration and rotation require the authority stored here."
+            ],
+            "type": "pubkey"
+          },
+          {
             "name": "treasury",
             "docs": [
-              "Destination of the non-refundable commit fee (spec §12.1). Set by",
-              "`configure_registry`; default (all-zero) until configured."
+              "Destination of the platform slice of the non-refundable commit fee."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "sink",
+            "docs": [
+              "Destination of the protocol-sink slice."
             ],
             "type": "pubkey"
           },
           {
             "name": "commit_fee_lamports",
             "docs": [
-              "Non-refundable fee charged at `commit_mint`, in lamports (spec §12.1)."
+              "Non-refundable fee charged at `commit_mint`, in lamports."
             ],
             "type": "u64"
+          },
+          {
+            "name": "creator_bps",
+            "type": "u16"
+          },
+          {
+            "name": "platform_bps",
+            "type": "u16"
+          },
+          {
+            "name": "sink_bps",
+            "type": "u16"
           },
           {
             "name": "bump",
@@ -2694,7 +2999,7 @@
     {
       "name": "ConfigureRegistryArgs",
       "docs": [
-        "Args for `configure_registry` — set the treasury + commit fee (spec §12.1)."
+        "Args for `configure_registry` — set fee destinations and the complete split."
       ],
       "type": {
         "kind": "struct",
@@ -2704,8 +3009,24 @@
             "type": "pubkey"
           },
           {
+            "name": "sink",
+            "type": "pubkey"
+          },
+          {
             "name": "commit_fee_lamports",
             "type": "u64"
+          },
+          {
+            "name": "creator_bps",
+            "type": "u16"
+          },
+          {
+            "name": "platform_bps",
+            "type": "u16"
+          },
+          {
+            "name": "sink_bps",
+            "type": "u16"
           }
         ]
       }
@@ -2936,6 +3257,30 @@
           {
             "name": "uri",
             "type": "string"
+          },
+          {
+            "name": "stellar_release",
+            "docs": [
+              "Stellar identity bound and paid at commit time. All-zero for a",
+              "Builtin/IPFS skin. Binding it prevents swapping releases at reveal."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "stellar_vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "stellar_asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "royalty_recipient",
+            "docs": [
+              "Metaplex royalty recipient selected at commit: Stellar release",
+              "authority for creator-backed skins, platform treasury otherwise."
+            ],
+            "type": "pubkey"
           },
           {
             "name": "bump",
@@ -3244,6 +3589,54 @@
       "value": "[97, 114, 101, 110, 97, 95, 105, 116, 101, 109, 95, 118, 49]"
     },
     {
+      "name": "BPS_DENOMINATOR",
+      "docs": [
+        "Fee and royalty basis-point denominator."
+      ],
+      "type": "u16",
+      "value": "10000"
+    },
+    {
+      "name": "COMMIT_FEE_LAMPORTS",
+      "docs": [
+        "Recommended launch non-refundable commit fee (0.002 SOL). The actual value",
+        "charged is governed by `ArenaRegistry::commit_fee_lamports`."
+      ],
+      "type": "u64",
+      "value": "2000000"
+    },
+    {
+      "name": "COMMIT_REVEAL_WINDOW_SLOTS",
+      "docs": [
+        "Deterministic lifetime of a paid mint commitment after its target slot.",
+        "",
+        "Keeping an explicit bound makes stale commits recoverable without trusting",
+        "a caller-provided clock or waiting for implementation-specific SlotHashes",
+        "retention. At normal Solana slot times this leaves roughly 50 seconds after",
+        "the target slot for the reveal transaction."
+      ],
+      "type": "u64",
+      "value": "128"
+    },
+    {
+      "name": "DEFAULT_CREATOR_BPS",
+      "docs": [
+        "Launch defaults: 50% creator / 40% platform / 10% protocol sink."
+      ],
+      "type": "u16",
+      "value": "5000"
+    },
+    {
+      "name": "DEFAULT_PLATFORM_BPS",
+      "type": "u16",
+      "value": "4000"
+    },
+    {
+      "name": "DEFAULT_SINK_BPS",
+      "type": "u16",
+      "value": "1000"
+    },
+    {
       "name": "EQUIPMENT_SEED",
       "docs": [
         "`EquipmentRecord` PDA seed: `[\"equipment\", player_avatar]` — the v2 full",
@@ -3251,6 +3644,16 @@
       ],
       "type": "bytes",
       "value": "[101, 113, 117, 105, 112, 109, 101, 110, 116]"
+    },
+    {
+      "name": "ITEM_ROYALTY_BPS",
+      "docs": [
+        "Metaplex legacy royalty advertised by every Arena item NFT. This is the",
+        "immediately-compatible royalty signal; marketplaces may still choose not",
+        "to honor legacy royalties."
+      ],
+      "type": "u16",
+      "value": "500"
     },
     {
       "name": "MINT_COMMIT_SEED",
