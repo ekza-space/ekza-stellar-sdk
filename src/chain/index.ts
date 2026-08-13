@@ -35,9 +35,12 @@ export async function loadArenaSkinItems(
   if (!client.enabled) return [];
   try {
     const assets = await client.fetchArenaAssets();
-    return assets.map((entry) =>
-      chainAssetToModifier(entry.data, owner, skinOptions)
-    );
+    // §7 fix: fold ONLY Modifier cards into the item bag. Avatar cards carry a
+    // fighter's combat identity and must NOT become gear — route them through
+    // `chainAssetToFighter` instead (a separate roster).
+    return assets
+      .filter((entry) => entry.data.cardKind === "Modifier")
+      .map((entry) => chainAssetToModifier(entry.data, owner, skinOptions));
   } catch {
     // Degrade silently: a missing/unreachable chain must never break the UI.
     return [];

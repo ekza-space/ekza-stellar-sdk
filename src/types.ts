@@ -110,3 +110,29 @@ export type ItemCard = {
   /** Current holder wallet (resolved live for chain-backed items). */
   owner: string;
 };
+
+/**
+ * A renderable PLAYABLE FIGHTER card folded from an on-chain
+ * `ArenaAssetData { card_kind: Avatar }` (Phase 2+). Unlike `ItemCard`, its
+ * stats are read DIRECTLY from the card (`base_stats`/`stat_delta`/`skill_ids`)
+ * — never re-rolled from item affixes. The consuming app widens this into its
+ * own game `AvatarCard`. See `chainAssetToFighter`.
+ */
+export type FighterCard = {
+  archetypeId: string;
+  name: string;
+  image: string;
+  collection: string;
+  baseStats: Stats;
+  statDelta: StatsDelta;
+  skillIds: string[];
+  rarity: Rarity;
+  element?: Element;
+  slots: Slot[];
+  /** Decoupled skin (looks only). */
+  skin?: ItemSkin;
+  /** The card identity (on-chain `ArenaAssetData` pubkey / archetype). */
+  mint: string;
+  /** Current holder wallet. */
+  owner: string;
+};

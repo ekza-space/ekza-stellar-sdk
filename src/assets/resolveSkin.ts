@@ -13,7 +13,8 @@
  * separately — the skin/stat decoupling the whole system is built on.
  */
 
-import type { ItemCard, ItemSkin } from "../types";
+import type { Element, FighterCard, ItemCard, ItemSkin, Slot } from "../types";
+import { EQUIPMENT_SLOTS } from "../types";
 import { rollItem, type AffixBaseType } from "../affix";
 import {
   BUILTIN_SKINS,
@@ -132,6 +133,45 @@ export function chainAssetToModifier(
   return modifierFromRoll(owner, index, rolled, skin, {
     collection: options.collection,
   });
+}
+
+/**
+ * Fold a fetched `ArenaAssetData { card_kind: Avatar }` into a renderable
+ * `FighterCard` (§7). Unlike `chainAssetToModifier`, this reads the avatar's
+ * combat identity DIRECTLY from the card — `base_stats`, `stat_delta`,
+ * `skill_ids`, `rarity`, `element` — and never re-rolls item affixes. The skin
+ * rides along separately (looks only).
+ *
+ * Callers MUST gate on `cardKind === "Avatar"` before calling this (and, in
+ * turn, only fold `cardKind === "Modifier"` cards through `chainAssetToModifier`)
+ * so avatars never mis-surface as gear and gear never mis-surfaces as fighters.
+ */
+export function chainAssetToFighter(
+  asset: ArenaAssetData,
+  owner: string,
+  options: ResolveSkinOptions = {}
+): FighterCard {
+  // Skin base type is cosmetic for avatars; Charm is the inert carrier slot.
+  const skin = resolveSkin(asset.skinRef, "Charm", options);
+  const element =
+    asset.element === "None"
+      ? undefined
+      : (asset.element as unknown as Element);
+  return {
+    archetypeId: asset.archetypeId,
+    name: asset.archetypeId || "Fighter",
+    image: skin.image,
+    collection: options.collection ?? "Ekza Arena",
+    baseStats: { ...asset.baseStats },
+    statDelta: { ...asset.statDelta },
+    skillIds: [...asset.skillIds],
+    rarity: asset.rarity as unknown as FighterCard["rarity"],
+    ...(element ? { element } : {}),
+    slots: [...EQUIPMENT_SLOTS] as Slot[],
+    skin,
+    mint: asset.archetypeId,
+    owner,
+  };
 }
 
 /**
