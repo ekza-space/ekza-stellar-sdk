@@ -17,15 +17,16 @@ your own game or app on the same assets that power Ekza Arena.
 - **Provably fair, byte-for-byte.** The roll engine is identical to the on-chain
   Rust generator — the same seed produces the same item everywhere. Verify any
   drop from its seed.
-- **On-chain reads opt-in.** PDA derivations and account fetches live in the
-  `@ekza/stellar-sdk/web3` subpath, which peer-depends on `@solana/web3.js`. The
-  core never pulls it in.
+- **On-chain reads opt-in.** PDA derivations/account fetches live in the
+  `@ekza/stellar-sdk/web3` subpath, while wallet-owned avatar NFT decoding lives
+  in `@ekza/stellar-sdk/avatars`. Both peer-depend on `@solana/web3.js`; the core
+  never pulls it in.
 
 ## Install
 
 ```sh
 npm install @ekza/stellar-sdk
-# only if you use the /web3 subpath (on-chain reads):
+# only if you use the /web3 or /avatars subpaths (on-chain reads):
 npm install @solana/web3.js
 ```
 
@@ -136,6 +137,26 @@ const equipped = await fetchEquippedSetForOwner(connection, owner);
 // { source: "record" | "legacy" | "none", slots: { Weapon: mint?, Head: mint?, ... } }
 ```
 
+### 4. Load the same owned avatar in every app
+
+```ts
+import { Connection } from "@solana/web3.js";
+import { loadOwnedAvatars } from "@ekza/stellar-sdk/avatars";
+
+const connection = new Connection("https://api.devnet.solana.com");
+const avatars = await loadOwnedAvatars(connection, walletAddress, {
+  // In Vite, pass import.meta.env.VITE_IPFS_GATEWAY here when configured.
+  ipfsGateway: "https://ekza.mypinata.cloud/ipfs/",
+});
+
+// { mint, owner, seed: mint, name, modelUrl, traits }
+renderCharacter(avatars[0]?.modelUrl);
+```
+
+The loader uses SPL ownership plus Metaplex metadata. Only NFTs with a GLB/VRM
+model are returned. IPFS model references are normalized to a browser-fetchable
+gateway URL, while metadata fetching retries the established fallback gateways.
+
 ## API overview
 
 | Module | Import from | What it gives you |
@@ -146,6 +167,7 @@ const equipped = await fetchEquippedSetForOwner(connection, owner);
 | **metadata** | `@ekza/stellar-sdk` | `buildItemMetadata`. Metaplex-style item metadata. |
 | **chain** | `@ekza/stellar-sdk` | Borsh decoders (`decodeArenaItem`, `decodeEquipmentRecord`, `equippedSetFromRecord`, …) + offline-safe registry client. Raw JSON-RPC, no web3.js. |
 | **bridge** | `@ekza/stellar-sdk/bridge` | `loadUniverseFromManifest`, `loadBridgedAssetsOnchain`, `EkzaBridge`, `bridgeManifest`, `bridgeArenaAsset`, `splitBridged`. Fold Stellar-born characters/items (on-chain **or** manifest) into one render-ready `BridgedAsset`. Zero-dep. |
+| **avatars** | `@ekza/stellar-sdk/avatars` | `loadOwnedAvatars`, `EkzaAvatar`, metadata parsing and model URL helpers. Decode wallet-owned 3D avatar NFTs through SPL + Metaplex. Peer-deps `@solana/web3.js`. |
 | **web3** | `@ekza/stellar-sdk/web3` | PDA derivations (`arenaItemPda`, `playerAvatarPda`, `equipmentRecordPda`, …) and `fetchEquippedSet(ForOwner)`. Peer-deps `@solana/web3.js`. |
 
 Run the example: `node examples/roll-demo.mjs`.

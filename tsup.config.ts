@@ -4,6 +4,7 @@ export default defineConfig({
   entry: {
     index: "src/index.ts",
     bridge: "src/bridge/index.ts",
+    avatars: "src/avatars/index.ts",
     web3: "src/web3.ts",
     chain: "src/chain/index.ts",
     assets: "src/assets/index.ts",

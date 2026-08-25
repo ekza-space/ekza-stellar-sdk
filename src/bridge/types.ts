@@ -43,6 +43,8 @@ export type BridgedProvenance = {
 export type BridgedSkin = {
   /** Ready-to-paint image URL (IPFS gateway, Stellar art, or builtin path). */
   image: string;
+  /** Optional renderable GLB/VRM URL for 3D-capable lenses. */
+  modelUrl?: string;
   /** Skin source class. */
   source: ItemSkinSource;
   /** The underlying ref: Stellar asset pubkey, IPFS CID, or builtin id/path. */

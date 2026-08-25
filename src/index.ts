@@ -7,7 +7,8 @@
  * registry (raw JSON-RPC over `fetch`, offline-safe).
  *
  * On-chain PDA derivations and `fetchEquippedSet` live in the
- * `@ekza/stellar-sdk/web3` subpath, which peer-depends on `@solana/web3.js`.
+ * `@ekza/stellar-sdk/web3` subpath. Wallet-owned avatar NFT decoding lives in
+ * `@ekza/stellar-sdk/avatars`. Both peer-depend on `@solana/web3.js`.
  */
 
 export * from "./types";

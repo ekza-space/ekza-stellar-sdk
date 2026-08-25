@@ -32,6 +32,11 @@
       "import": "./dist/bridge.js",
       "require": "./dist/bridge.cjs"
     },
+    "./avatars": {
+      "types": "./dist/avatars.d.ts",
+      "import": "./dist/avatars.js",
+      "require": "./dist/avatars.cjs"
+    },
     "./web3": {
       "types": "./dist/web3.d.ts",
       "import": "./dist/web3.js",
