@@ -37,6 +37,11 @@
       "import": "./dist/avatars.js",
       "require": "./dist/avatars.cjs"
     },
+    "./passport": {
+      "types": "./dist/passport.d.ts",
+      "import": "./dist/passport.js",
+      "require": "./dist/passport.cjs"
+    },
     "./web3": {
       "types": "./dist/web3.d.ts",
       "import": "./dist/web3.js",
