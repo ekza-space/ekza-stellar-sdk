@@ -191,3 +191,18 @@ npm run typecheck
 ## License
 
 MIT © Wotori Studio
+
+## Registry v2 and Space accounts (unreleased)
+
+`@ekza/stellar-sdk/catalog` adds `RegistryClient`, `parseCatalogue`, `spaceAvatars`,
+`downloadSpaceAvatar` and the verified network-reference codec. The entry has no
+wallet dependency. It rejects partial v2 responses and ambiguous releases; downloads
+verify the exact size, SHA-256 and GLB envelope before returning a Blob.
+
+Account connections default to `library`. Only explicit `device("space-session")`
+consent permits `session(token)` for Space identity. Existing library-only tokens
+remain unable to sign in. Browser Space uses its realtime server as a broker; the
+private Registry account API intentionally has no general browser CORS.
+
+A game server must independently admit the chosen revision/hash. Client-side
+validation alone is not admission. Owned avatars still require the passport flow.

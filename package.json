@@ -66,6 +66,11 @@
       "types": "./dist/universe.d.ts",
       "import": "./dist/universe.js",
       "require": "./dist/universe.cjs"
+    },
+    "./catalog": {
+      "types": "./dist/catalog.d.ts",
+      "import": "./dist/catalog.js",
+      "require": "./dist/catalog.cjs"
     }
   },
   "main": "./dist/index.cjs",

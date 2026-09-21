@@ -5,6 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
     bridge: "src/bridge/index.ts",
     avatars: "src/avatars/index.ts",
+    catalog: "src/catalog/index.ts",
     passport: "src/passport/index.ts",
     web3: "src/web3.ts",
     chain: "src/chain/index.ts",
