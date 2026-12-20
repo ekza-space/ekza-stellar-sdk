@@ -1,5 +1,5 @@
 /**
- * `@ekza/stellar-sdk/bridge` — the cross-world bridge: take a character or item
+ * `@ekza/ts-sdk/bridge` — the cross-world bridge: take a character or item
  * created on Stellar and render it in ANY web app, exactly like Ekza Arena does.
  *
  * Two source paths, one shape:

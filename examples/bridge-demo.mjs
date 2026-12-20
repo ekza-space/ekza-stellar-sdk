@@ -2,12 +2,9 @@
 // every avatar + item into the normalized `BridgedAsset` shape any app can
 // render — the same shape the on-chain path produces. Run with:
 //   node examples/bridge-demo.mjs
-//
-// In a real app you'd `import { ... } from "@ekza/stellar-sdk/bridge"`; here we
-// import the local build so the example runs straight from the repo.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { loadUniverseFromManifest, splitBridged } from "../dist/bridge.js";
+import { loadUniverseFromManifest, splitBridged } from "@ekza/ts-sdk/bridge";
 
 const manifestUrl = fileURLToPath(
   new URL("./wotori-starter-pack.manifest.json", import.meta.url)

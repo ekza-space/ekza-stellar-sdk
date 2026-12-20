@@ -1,7 +1,7 @@
 {
-  "name": "@ekza/stellar-sdk",
+  "name": "@ekza/ts-sdk",
   "version": "0.2.0",
-  "description": "Build web apps on top of Ekza / Stellar universes: provably-fair rolls, universe manifests, skin & IPFS resolution, and on-chain reads.",
+  "description": "Ekza TypeScript SDK for browser and Node.js apps. Load Registry avatars, resolve universe assets and read on-chain data.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -11,6 +11,8 @@
   },
   "keywords": [
     "ekza",
+    "typescript",
+    "avatars",
     "stellar",
     "solana",
     "nft",
@@ -85,6 +87,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:package": "node test/exports.mjs",
     "test:watch": "vitest",
     "prepare": "tsup",
     "prepublishOnly": "npm run build"

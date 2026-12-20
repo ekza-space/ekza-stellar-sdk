@@ -1,8 +1,8 @@
 /**
- * `@ekza/stellar-sdk/web3` — helpers that need `@solana/web3.js` (an OPTIONAL
+ * `@ekza/ts-sdk/web3` — helpers that need `@solana/web3.js` (an OPTIONAL
  * peer dependency): program ids as `PublicKey`s, PDA derivations, and the
  * equipped-set read. Import this subpath only when @solana/web3.js is
- * installed; the core entry (`@ekza/stellar-sdk`) stays dependency-free.
+ * installed; the core entry (`@ekza/ts-sdk`) stays dependency-free.
  *
  * Nothing here touches the network at import time — the derivations are pure
  * crypto and `fetchEquippedSet` takes the caller's `Connection`.

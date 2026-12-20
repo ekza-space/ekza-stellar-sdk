@@ -1,8 +1,5 @@
 // Runnable demo: load a universe manifest, then roll 5 provably-fair items and
 // print them as a table. Run with: node examples/roll-demo.mjs
-//
-// In a real app you'd `import { ... } from "@ekza/stellar-sdk"`; here we import
-// the local build so the example runs straight from the repo.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
@@ -12,7 +9,7 @@ import {
   rollItem,
   seedToHex,
   splitmix64,
-} from "../dist/index.js";
+} from "@ekza/ts-sdk";
 
 const manifest = parseUniverseManifest(
   JSON.parse(

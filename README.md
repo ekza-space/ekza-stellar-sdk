@@ -1,6 +1,41 @@
-# @ekza/stellar-sdk
+# Ekza TypeScript SDK
 
-**Build web apps on top of the Ekza multiverse.**
+**Ekza TS SDK** (`@ekza/ts-sdk`) connects browser and Node.js applications to
+Ekza. Choose the module for your use case.
+
+| Task | Import |
+| --- | --- |
+| Load verified Registry avatars in a browser | [`@ekza/ts-sdk/web`](#browser-avatars) |
+| Read approved releases or connect an account | [`@ekza/ts-sdk/catalog`](#registry-v2-and-space-accounts) |
+| Resolve a purchased avatar | `@ekza/ts-sdk/passport` |
+| Load characters and items from a universe | `@ekza/ts-sdk/bridge` |
+| Decode avatars held in a Solana wallet | `@ekza/ts-sdk/avatars` |
+
+The SDK family uses **Ekza + language or engine + SDK**. Ekza Swift SDK
+targets Swift applications. Ekza Bevy SDK integrates with the Bevy engine.
+Browser APIs live in the TypeScript package under `/web`. Stellar names the
+universe protocol and its data types.
+
+## Install
+
+This revision is available from Git. Set `EKZA_TS_SDK_REV` to the full commit
+ID of the revision you want, then install it in your application.
+
+```sh
+npm install "@ekza/ts-sdk@git+https://github.com/ekza-space/ekza-stellar-sdk.git#${EKZA_TS_SDK_REV:?Set the SDK revision}"
+```
+
+For `/avatars` or `/web3`, also install `@solana/web3.js@^1.90.0`.
+
+### Migrating existing apps
+
+Change the dependency key and import prefix from `@ekza/stellar-sdk` to
+`@ekza/ts-sdk` in the same change. Keep each subpath, update any TypeScript
+path mappings or bundler filters and regenerate the lockfile. Existing
+projects pinned to older commits can keep their original imports. The
+rename leaves exported functions, protocol identifiers and saved data intact.
+
+## Universes
 
 Ekza is a multiverse of art universes on Solana. Artists register their worlds —
 characters, gear, relics — as on-chain universes through the Stellar protocol.
@@ -18,17 +53,9 @@ your own game or app on the same assets that power Ekza Arena.
   Rust generator — the same seed produces the same item everywhere. Verify any
   drop from its seed.
 - **On-chain reads opt-in.** PDA derivations/account fetches live in the
-  `@ekza/stellar-sdk/web3` subpath, while wallet-owned avatar NFT decoding lives
-  in `@ekza/stellar-sdk/avatars`. Both peer-depend on `@solana/web3.js`; the core
+  `@ekza/ts-sdk/web3` subpath, while wallet-owned avatar NFT decoding lives
+  in `@ekza/ts-sdk/avatars`. Both peer-depend on `@solana/web3.js`; the core
   never pulls it in.
-
-## Install
-
-```sh
-npm install @ekza/stellar-sdk
-# only if you use the /web3 or /avatars subpaths (on-chain reads):
-npm install @solana/web3.js
-```
 
 ## The Bridge — a character created on Stellar shows up in your app in 3 lines
 
@@ -48,7 +75,7 @@ Stellar universe ─┬─ publish / release ─▶ Arena on-chain registry ─�
 **Manifest path (zero dependencies):**
 
 ```ts
-import { loadUniverseFromManifest, splitBridged } from "@ekza/stellar-sdk/bridge";
+import { loadUniverseFromManifest, splitBridged } from "@ekza/ts-sdk/bridge";
 
 const assets = await loadUniverseFromManifest("https://arena.ekza.space/starter-pack/manifest.json");
 const { characters, items } = splitBridged(assets);
@@ -58,7 +85,7 @@ const { characters, items } = splitBridged(assets);
 **On-chain path (published Stellar releases, offline-safe):**
 
 ```ts
-import { loadBridgedAssetsOnchain } from "@ekza/stellar-sdk/bridge";
+import { loadBridgedAssetsOnchain } from "@ekza/ts-sdk/bridge";
 
 // Accepts an rpc url, an ArenaRegistryConfig, or a web3.js Connection ({ rpcEndpoint }).
 const published = await loadBridgedAssetsOnchain("https://api.devnet.solana.com");
@@ -69,7 +96,7 @@ const published = await loadBridgedAssetsOnchain("https://api.devnet.solana.com"
 was published on-chain or curated in a manifest" (on-chain wins on id clash):
 
 ```ts
-import { EkzaBridge } from "@ekza/stellar-sdk/bridge";
+import { EkzaBridge } from "@ekza/ts-sdk/bridge";
 
 const bridge = new EkzaBridge({
   manifestUrl: "https://arena.ekza.space/starter-pack/manifest.json",
@@ -89,7 +116,7 @@ Run it: `node examples/bridge-demo.mjs`.
 ### 1. Load a universe manifest and render its skins
 
 ```ts
-import { loadUniverseManifest, manifestSkinPools } from "@ekza/stellar-sdk";
+import { loadUniverseManifest, manifestSkinPools } from "@ekza/ts-sdk";
 
 const universe = await loadUniverseManifest(
   "https://arena.ekza.space/starter-pack/manifest.json"
@@ -108,7 +135,7 @@ const pools = manifestSkinPools(universe);
 ### 2. Roll a provably-fair item — and verify it
 
 ```ts
-import { rollItem, verifyRoll, seedToHex } from "@ekza/stellar-sdk";
+import { rollItem, verifyRoll, seedToHex } from "@ekza/ts-sdk";
 
 // A seed is the entropy source (on-chain it's a slothash; anywhere it's a u64).
 const seed = 0x123456789abcdef0n;
@@ -128,7 +155,7 @@ console.log(check.ok); // true — mismatches: []
 
 ```ts
 import { Connection, PublicKey } from "@solana/web3.js";
-import { fetchEquippedSetForOwner } from "@ekza/stellar-sdk/web3";
+import { fetchEquippedSetForOwner } from "@ekza/ts-sdk/web3";
 
 const connection = new Connection("https://api.devnet.solana.com");
 const owner = new PublicKey(walletAddress);
@@ -141,7 +168,7 @@ const equipped = await fetchEquippedSetForOwner(connection, owner);
 
 ```ts
 import { Connection } from "@solana/web3.js";
-import { loadOwnedAvatars } from "@ekza/stellar-sdk/avatars";
+import { loadOwnedAvatars } from "@ekza/ts-sdk/avatars";
 
 const connection = new Connection("https://api.devnet.solana.com");
 const avatars = await loadOwnedAvatars(connection, walletAddress, {
@@ -161,14 +188,14 @@ gateway URL, while metadata fetching retries the established fallback gateways.
 
 | Module | Import from | What it gives you |
 |---|---|---|
-| **affix** | `@ekza/stellar-sdk` | `rollItem`, `splitmix64`, `verifyRoll`, `seedToHex`, `parseSeed`, the affix tables and rarity weights. The provably-fair engine. |
-| **universe** | `@ekza/stellar-sdk` | `loadUniverseManifest`, `parseUniverseManifest`, `resolveManifestAsset`, `manifestSkinPools`, `pickSkin`. Load and consume universe drops. |
-| **assets** | `@ekza/stellar-sdk` | `resolveSkin`, `ipfsUrl`, `normalizeCid`, `DEFAULT_IPFS_GATEWAY`. Turn a skin ref (Builtin / IPFS / Stellar asset) into a renderable image. |
-| **metadata** | `@ekza/stellar-sdk` | `buildItemMetadata`. Metaplex-style item metadata. |
-| **chain** | `@ekza/stellar-sdk` | Borsh decoders (`decodeArenaItem`, `decodeEquipmentRecord`, `equippedSetFromRecord`, …) + offline-safe registry client. Raw JSON-RPC, no web3.js. |
-| **bridge** | `@ekza/stellar-sdk/bridge` | `loadUniverseFromManifest`, `loadBridgedAssetsOnchain`, `EkzaBridge`, `bridgeManifest`, `bridgeArenaAsset`, `splitBridged`. Fold Stellar-born characters/items (on-chain **or** manifest) into one render-ready `BridgedAsset`. Zero-dep. |
-| **avatars** | `@ekza/stellar-sdk/avatars` | `loadOwnedAvatars`, `EkzaAvatar`, metadata parsing and model URL helpers. Decode wallet-owned 3D avatar NFTs through SPL + Metaplex. Peer-deps `@solana/web3.js`. |
-| **web3** | `@ekza/stellar-sdk/web3` | PDA derivations (`arenaItemPda`, `playerAvatarPda`, `equipmentRecordPda`, …) and `fetchEquippedSet(ForOwner)`. Peer-deps `@solana/web3.js`. |
+| **affix** | `@ekza/ts-sdk` | `rollItem`, `splitmix64`, `verifyRoll`, `seedToHex`, `parseSeed`, the affix tables and rarity weights. The provably-fair engine. |
+| **universe** | `@ekza/ts-sdk` | `loadUniverseManifest`, `parseUniverseManifest`, `resolveManifestAsset`, `manifestSkinPools`, `pickSkin`. Load and consume universe drops. |
+| **assets** | `@ekza/ts-sdk` | `resolveSkin`, `ipfsUrl`, `normalizeCid`, `DEFAULT_IPFS_GATEWAY`. Turn a skin ref (Builtin / IPFS / Stellar asset) into a renderable image. |
+| **metadata** | `@ekza/ts-sdk` | `buildItemMetadata`. Metaplex-style item metadata. |
+| **chain** | `@ekza/ts-sdk` | Borsh decoders (`decodeArenaItem`, `decodeEquipmentRecord`, `equippedSetFromRecord`, …) + offline-safe registry client. Raw JSON-RPC, no web3.js. |
+| **bridge** | `@ekza/ts-sdk/bridge` | `loadUniverseFromManifest`, `loadBridgedAssetsOnchain`, `EkzaBridge`, `bridgeManifest`, `bridgeArenaAsset`, `splitBridged`. Fold Stellar-born characters/items (on-chain **or** manifest) into one render-ready `BridgedAsset`. Zero-dep. |
+| **avatars** | `@ekza/ts-sdk/avatars` | `loadOwnedAvatars`, `EkzaAvatar`, metadata parsing and model URL helpers. Decode wallet-owned 3D avatar NFTs through SPL + Metaplex. Peer-deps `@solana/web3.js`. |
+| **web3** | `@ekza/ts-sdk/web3` | PDA derivations (`arenaItemPda`, `playerAvatarPda`, `equipmentRecordPda`, …) and `fetchEquippedSet(ForOwner)`. Peer-deps `@solana/web3.js`. |
 
 Run the example: `node examples/roll-demo.mjs`.
 
@@ -186,15 +213,16 @@ npm install
 npm test         # vitest — includes the golden-vector parity suite
 npm run build    # tsup → dist (esm + cjs + d.ts)
 npm run typecheck
+npm run test:package
 ```
 
 ## License
 
 MIT © Wotori Studio
 
-## Registry v2 and Space accounts (unreleased)
+## Registry v2 and Space accounts
 
-`@ekza/stellar-sdk/catalog` adds `RegistryClient`, `parseCatalogue`, `spaceAvatars`,
+`@ekza/ts-sdk/catalog` adds `RegistryClient`, `parseCatalogue`, `spaceAvatars`,
 `downloadSpaceAvatar` and the verified network-reference codec. The entry has no
 wallet dependency. It rejects partial v2 responses and ambiguous releases; downloads
 verify the exact size, SHA-256 and GLB envelope before returning a Blob.
@@ -209,14 +237,14 @@ validation alone is not admission. Owned avatars still require the passport flow
 
 ## Browser avatars
 
-Use `@ekza/stellar-sdk/web` to load verified Registry VRMs in a browser game.
+Use `@ekza/ts-sdk/web` to load verified Registry VRMs in a browser game.
 The module exports TypeScript types, ESM and CommonJS. It works without a
 wallet, React, Three.js or a Socket.IO client. Use a secure browser context
 with Fetch, Web Crypto and Blob URLs. This entry is available from this Git
 revision. Pin it when installing from Git.
 
 ```ts
-import { RegistryClient, WebAvatarLibrary } from "@ekza/stellar-sdk/web";
+import { RegistryClient, WebAvatarLibrary } from "@ekza/ts-sdk/web";
 
 const registry = new RegistryClient("https://registry.ekza.io");
 const library = new WebAvatarLibrary({ concurrency: 3, timeoutMs: 60_000 });

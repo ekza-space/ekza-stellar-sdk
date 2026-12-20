@@ -1,5 +1,5 @@
 /**
- * `@ekza/stellar-sdk/avatars` — the shared solana-avatars NFT decoder.
+ * `@ekza/ts-sdk/avatars` — the shared solana-avatars NFT decoder.
  *
  * Ownership comes from legacy SPL Token accounts, identity/model data comes
  * from Metaplex Token Metadata, and gameplay entropy is the mint address

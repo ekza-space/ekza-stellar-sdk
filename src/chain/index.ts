@@ -2,7 +2,7 @@
  * Read-only chain layer: the arena registry client, hand-rolled Borsh
  * decoders, and offline-safe convenience loaders. Zero dependencies — raw
  * JSON-RPC over fetch. (Write-path PDAs + `fetchEquippedSet` live in the
- * `@ekza/stellar-sdk/web3` subpath, which peer-depends on @solana/web3.js.)
+ * `@ekza/ts-sdk/web3` subpath, which peer-depends on @solana/web3.js.)
  */
 
 import type { ItemCard } from "../types";

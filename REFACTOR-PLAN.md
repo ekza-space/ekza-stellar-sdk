@@ -1,4 +1,7 @@
-# Follow-up: wire ekza-arena-web onto @ekza/stellar-sdk
+# Arena migration to the Ekza TypeScript SDK
+
+This record uses the original package name from July 2026. For new code
+use [the current installation and migration instructions](README.md#install).
 
 ## Status — completed locally on 2026-07-21
 

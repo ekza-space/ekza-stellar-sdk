@@ -1,5 +1,6 @@
 /**
- * @ekza/stellar-sdk — build web apps on top of Ekza / Stellar universes.
+ * Ekza TypeScript SDK (@ekza/ts-sdk) for browser and Node.js applications.
+ * Registry and avatar loading live in /catalog, /web and /passport.
  *
  * The default entry is pure TypeScript with zero runtime dependencies: the
  * provably-fair roll engine, universe-manifest loading, skin / IPFS resolution,
@@ -7,8 +8,8 @@
  * registry (raw JSON-RPC over `fetch`, offline-safe).
  *
  * On-chain PDA derivations and `fetchEquippedSet` live in the
- * `@ekza/stellar-sdk/web3` subpath. Wallet-owned avatar NFT decoding lives in
- * `@ekza/stellar-sdk/avatars`. Both peer-depend on `@solana/web3.js`.
+ * `@ekza/ts-sdk/web3` subpath. Wallet-owned avatar NFT decoding lives in
+ * `@ekza/ts-sdk/avatars`. Both peer-depend on `@solana/web3.js`.
  */
 
 export * from "./types";
