@@ -67,6 +67,9 @@ const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i;
 export function validateRendition(r: Rendition): void {
   if (
     !r ||
+    typeof r.downloadUrl !== "string" ||
+    typeof r.sha256 !== "string" ||
+    typeof r.format !== "string" ||
     r.platform !== "universal" ||
     r.profile !== SPACE_PROFILE ||
     !["vrm0", "vrm1"].includes(r.format) ||
@@ -91,6 +94,11 @@ export function validateRendition(r: Rendition): void {
     throw new Error("Invalid rendition URL.");
 }
 export function spaceAvatars(items: RegistryAvatar[]): SpaceAvatar[] {
+  return approvedAvatars(items, SPACE_PROJECT);
+}
+
+// Projects opting into the same universal VRM profile still approve releases separately.
+function approvedAvatars(items: RegistryAvatar[], project: string): SpaceAvatar[] {
   const results: SpaceAvatar[] = [];
   for (const item of items) {
     if (
@@ -104,7 +112,7 @@ export function spaceAvatars(items: RegistryAvatar[]): SpaceAvatar[] {
       item.origin?.kind !== "studio" ||
       !item.projectSupport.some(
         (s) =>
-          s.projectId === SPACE_PROJECT &&
+          s.projectId === project &&
           s.platform === "universal" &&
           s.profile === SPACE_PROFILE &&
           s.status === "approved",
@@ -167,11 +175,12 @@ export function parseAvatarReference(value: string): Rendition | null {
 export async function downloadSpaceAvatar(
   r: Rendition,
   signal?: AbortSignal,
+  fetchImpl?: typeof fetch,
 ): Promise<Blob> {
   validateRendition(r);
   const bytes = await downloadVerifiedRendition(
-    { id: `sha256:${r.sha256}`, url: r.downloadUrl, ...r },
-    { signal, allowLocalhost: true },
+    { ...r, id: `sha256:${r.sha256}`, url: r.downloadUrl },
+    { signal, fetchImpl, allowLocalhost: true },
   );
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (
@@ -256,13 +265,15 @@ export class RegistryClient {
     }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
-  async catalogue(): Promise<SpaceAvatar[]> {
-    return spaceAvatars(
+  async catalogue(project: string = SPACE_PROJECT): Promise<SpaceAvatar[]> {
+    if (!/^[a-z0-9][a-z0-9-]{0,63}$/.test(project)) throw new Error("Invalid Registry project.");
+    return approvedAvatars(
       parseCatalogue(
         await this.request(
-          "/v2/avatars?project=ekza-space&platform=universal&profile=vrm-humanoid-v1",
+          `/v2/avatars?project=${project}&platform=universal&profile=${SPACE_PROFILE}`,
         ),
       ),
+      project,
     );
   }
   device(

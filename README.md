@@ -206,3 +206,51 @@ private Registry account API intentionally has no general browser CORS.
 
 A game server must independently admit the chosen revision/hash. Client-side
 validation alone is not admission. Owned avatars still require the passport flow.
+
+## Browser avatars
+
+Use `@ekza/stellar-sdk/web` to load verified Registry VRMs in a browser game.
+The module exports TypeScript types, ESM and CommonJS. It works without a
+wallet, React, Three.js or a Socket.IO client. Use a secure browser context
+with Fetch, Web Crypto and Blob URLs. This entry is available from this Git
+revision. Pin it when installing from Git.
+
+```ts
+import { RegistryClient, WebAvatarLibrary } from "@ekza/stellar-sdk/web";
+
+const registry = new RegistryClient("https://registry.ekza.io");
+const library = new WebAvatarLibrary({ concurrency: 3, timeoutMs: 60_000 });
+const choices = library.replaceCatalogue(await registry.catalogue("ekza-space"));
+
+async function wear(id: string, signal: AbortSignal) {
+  const avatar = library.find(id);
+  if (!avatar) throw new Error("This avatar is unavailable.");
+  const model = await library.acquire(avatar, signal);
+  // Supply model.objectUrl to your VRM renderer. Keep the lease until unmount.
+  return model;
+}
+```
+
+- **Discovery.** Use one library per Registry origin and project. Pass the
+  game's project ID to `catalogue` for the universal `vrm-humanoid-v1`
+  profile. The default project is `ekza-space`. Results are free Studio
+  releases approved for that exact game and profile. Keep the license and
+  attribution visible. A valid empty list withdraws all choices. On a failed
+  refresh keep the previous list. Never convert a failure into an empty list.
+- **Server integration.** A game may instead pass a complete approved list
+  from its trusted server to `replaceCatalogue`. Never populate the list
+  from other players or user input. Resolve a network descriptor through
+  `library.resolveReference(value)` before acquiring it. Unknown descriptors
+  return undefined. The game server still checks the ID, revision and hash
+  on equip. A verified model is separate from permission to wear it.
+- **Resources.** Concurrent consumers share a verified transfer and object
+  URL for the same rendition. The signal cancels a pending acquisition.
+  Call `model.release()` on replacement, unmount, renderer failure or late
+  completion after cancellation. Only the last release revokes a shared URL.
+  Remove withdrawn models from the scene when replacing the list. Call
+  `library.clear()` on teardown to cancel pending loads and revoke all URLs.
+  Dispose the renderer's GPU resources separately.
+- **Validation.** Downloads check exact byte count, SHA-256 and
+  the GLB header. The host owns rig compatibility, GPU budgets and rendering.
+  Keep purchased content on the entitlement path and account tokens in the
+  host's session layer.
